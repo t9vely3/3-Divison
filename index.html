@@ -4912,6 +4912,8 @@ function updateDashboard() {
   months.forEach(m => monthStats[m] = { total: 0, unassigned: 0, allList: [], assignedList: [], unassignedList: [] });
 
   list.forEach(s => {
+    // 월별 일정과 상세 명단에서 COD·환불은 제외하고 휴학생은 포함한다.
+    if (s.isRefunded || v4IsCod(s)) return;
     const ac = s.assignedClasses || [];
     const monthsFound = {};
     ac.forEach(a => {
